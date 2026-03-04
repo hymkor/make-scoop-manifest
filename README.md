@@ -16,6 +16,14 @@ A sample output is available [here](https://github.com/hymkor/make-scoop-manifes
 Install
 -------
 
+**Note:** If you have the Go toolchain, you can run this tool directly without installation. See [Usage](#usage) for the `go run` command.
+
+### Manual Installation
+
+Download the binary package from [Releases](https://github.com/hymkor/make-scoop-manifest/releases) and extract the executable.
+
+### Use scoop-installer
+
 ```
 scoop bucket add hymkor https://github.com/hymkor/scoop-bucket
 scoop install make-scoop-manifest
