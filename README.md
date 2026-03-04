@@ -38,11 +38,19 @@ scoop install https://raw.githubusercontent.com/hymkor/make-scoop-manifest/maste
 Usage
 -----
 
++ **REPOSITORY** — `"OWNER/REPO"` or a GitHub URL
+### Via `go run` (No installation required)
+
 ```
-make-scoop-manifest {-options} [REPOSITORY] {localfiles...} > MANIFEST.JSON
+go run github.com/hymkor/make-scoop-manifest@latest {-OPTIONS} [REPOSITORY] {LOCALFILES...} > MANIFEST.json
 ```
 
-+ **REPOSITORY** — `"OWNER/REPO"` or a GitHub URL
+### Via installed binary
+
+```
+make-scoop-manifest {-OPTIONS} [REPOSITORY] {LOCALFILES...} > MANIFEST.json
+```
+
   Examples:
 
   + `hymkor/make-scoop-manifest`
