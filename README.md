@@ -4,9 +4,8 @@ make-scoop-manifest.exe
 This tool generates a Scoop manifest file for your application using information from GitHub Releases.
 
 - Your application must be packaged as a zip file and attached as an asset on GitHub Releases.
-- The names of the zip files must contain one of the following keywords:
+- The names of the zip files must contain one of the following keywords:  
   `32bit`, `64bit`, `386`, `486`, `586`, `686`, `amd64`, `x86_64`, `x64`, or `arm64`
-
   - If the executable is AnyCPU, use the `-anycpu` option.
 - If the filenames contain `linux` or `macos`, those assets are ignored.
 - The tool does not check whether an existing manifest is up to date.
@@ -26,7 +25,7 @@ Download the binary package from [Releases](https://github.com/hymkor/make-scoop
 
 ```
 scoop bucket add hymkor https://github.com/hymkor/scoop-bucket
-scoop install make-scoop-manifest
+scoop install hymkor/make-scoop-manifest
 ```
 
 OR
@@ -38,7 +37,6 @@ scoop install https://raw.githubusercontent.com/hymkor/make-scoop-manifest/maste
 Usage
 -----
 
-+ **REPOSITORY** — `"OWNER/REPO"` or a GitHub URL
 ### Via `go run` (No installation required)
 
 ```
@@ -51,13 +49,13 @@ go run github.com/hymkor/make-scoop-manifest@latest {-OPTIONS} [REPOSITORY] {LOC
 make-scoop-manifest {-OPTIONS} [REPOSITORY] {LOCALFILES...} > MANIFEST.json
 ```
 
++ **REPOSITORY** — `"OWNER/REPO"` or a GitHub URL  
   Examples:
-
   + `hymkor/make-scoop-manifest`
   + `https://github.com/hymkor/make-scoop-manifest`
   + `git@github.com:hymkor/make-scoop-manifest.git`
     If omitted, the repository information is determined via `git remote show`.
-+ **localfiles**
++ **LOCALFILES**
   If specified, the given local zip files are used as assets instead of downloading from GitHub.
 
 > [!Note]
@@ -69,7 +67,7 @@ Example 1
 Retrieve all information from a GitHub repository:
 
 ```
-$ make-scoop-manifest.exe hymkor/make-scoop-manifest  1>tmp.json
+> make-scoop-manifest.exe hymkor/make-scoop-manifest  1>tmp.json
 
 make-scoop-manifest.exe v0.9.0-29-ge4752cc for windows/amd64 by go1.22.1
 Owner: hymkor
@@ -87,8 +85,8 @@ When the repository is not specified, information is detected via `git remote sh
 Local zip files are used to generate `"hash"` and `"bin"`.
 
 ```
-$ cd %USERPROFILE%\src\make-scoop-manifest
-$ make-scoop-manifest.exe .\dist\make-scoop-manifest-*-windows-*.zip  1>tmp.json
+> cd %USERPROFILE%\src\make-scoop-manifest
+> make-scoop-manifest.exe .\dist\make-scoop-manifest-*-windows-*.zip  1>tmp.json
 
 make-scoop-manifest.exe v0.9.0-30-gad96d30 for windows/amd64 by go1.22.1
 [git remote show]
