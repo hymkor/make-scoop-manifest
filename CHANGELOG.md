@@ -1,5 +1,5 @@
-Release notes (English)
-=======================
+Changelog
+=========
 
 v0.11.1
 -------
