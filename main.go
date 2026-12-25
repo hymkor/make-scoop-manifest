@@ -104,6 +104,7 @@ type Archtecture struct {
 type AutoUpdate struct {
 	Archtectures map[string]*Archtecture `json:"architecture,omitempty"`
 	UrlForAnyCPU string                  `json:"url,omitempty"`
+	Bin          any                     `json:"bin,omitempty"`
 }
 
 type Manifest struct {
@@ -117,6 +118,33 @@ type Manifest struct {
 	Bin           any                     `json:"bin"`
 	CheckVer      any                     `json:"checkver,omitempty"`
 	AutoUpdate    *AutoUpdate             `json:"autoupdate,omitempty"`
+}
+
+func replaceVersion(value any, version string) any {
+	switch v := value.(type) {
+	case string:
+		return strings.ReplaceAll(v, version, "$version")
+	case []any:
+		result := make([]any, len(v))
+		for i, item := range v {
+			result[i] = replaceVersion(item, version)
+		}
+		return result
+	case []string:
+		result := make([]string, len(v))
+		for i, item := range v {
+			result[i] = strings.ReplaceAll(item, version, "$version")
+		}
+		return result
+	case map[string]any:
+		result := make(map[string]any, len(v))
+		for key, item := range v {
+			result[key] = replaceVersion(item, version)
+		}
+		return result
+	default:
+		return value
+	}
 }
 
 func getBits(s string) string {
@@ -437,6 +465,9 @@ func mains(args []string) error {
 				manifest.AutoUpdate.Archtectures[bits] = &Archtecture{Url: autoupdate}
 			}
 		}
+	}
+	if manifest.AutoUpdate != nil {
+		manifest.AutoUpdate.Bin = replaceVersion(manifest.Bin, manifest.Version)
 	}
 	if desc, err := github.GetDescription(owner, repos, os.Stderr); err == nil {
 		if manifest.Description == "" {
