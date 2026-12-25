@@ -120,30 +120,45 @@ type Manifest struct {
 	AutoUpdate    *AutoUpdate             `json:"autoupdate,omitempty"`
 }
 
-func replaceVersion(value any, version string) any {
+func replaceVersion(value any, version string) (any, bool) {
 	switch v := value.(type) {
 	case string:
-		return strings.ReplaceAll(v, version, "$version")
+		if version == "" || !strings.Contains(v, version) {
+			return v, false
+		}
+		return strings.ReplaceAll(v, version, "$version"), true
 	case []any:
 		result := make([]any, len(v))
+		replaced := false
 		for i, item := range v {
-			result[i] = replaceVersion(item, version)
+			var changed bool
+			result[i], changed = replaceVersion(item, version)
+			replaced = replaced || changed
 		}
-		return result
+		return result, replaced
 	case []string:
 		result := make([]string, len(v))
+		replaced := false
 		for i, item := range v {
-			result[i] = strings.ReplaceAll(item, version, "$version")
+			if version != "" && strings.Contains(item, version) {
+				result[i] = strings.ReplaceAll(item, version, "$version")
+				replaced = true
+			} else {
+				result[i] = item
+			}
 		}
-		return result
+		return result, replaced
 	case map[string]any:
 		result := make(map[string]any, len(v))
+		replaced := false
 		for key, item := range v {
-			result[key] = replaceVersion(item, version)
+			var changed bool
+			result[key], changed = replaceVersion(item, version)
+			replaced = replaced || changed
 		}
-		return result
+		return result, replaced
 	default:
-		return value
+		return value, false
 	}
 }
 
@@ -467,7 +482,9 @@ func mains(args []string) error {
 		}
 	}
 	if manifest.AutoUpdate != nil {
-		manifest.AutoUpdate.Bin = replaceVersion(manifest.Bin, manifest.Version)
+		if bin, replaced := replaceVersion(manifest.Bin, manifest.Version); replaced {
+			manifest.AutoUpdate.Bin = bin
+		}
 	}
 	if desc, err := github.GetDescription(owner, repos, os.Stderr); err == nil {
 		if manifest.Description == "" {
