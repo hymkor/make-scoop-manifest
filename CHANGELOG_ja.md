@@ -1,6 +1,8 @@
 Changelog (Japanese)
 ====================
 
+- `bin` のパスに含まれる現在のバージョンを `$version` に置換して `autoupdate.bin` を生成するようにした (#6)
+
 v0.11.1
 -------
 Feb 10, 2026

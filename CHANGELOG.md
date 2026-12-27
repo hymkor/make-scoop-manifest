@@ -1,6 +1,8 @@
 Changelog
 =========
 
+- Generate `autoupdate.bin` by replacing the current version in `bin` paths with `$version` (#6)
+
 v0.11.1
 -------
 Feb 10, 2026
