@@ -1,16 +1,16 @@
 {
-    "version": "0.11.1",
+    "version": "0.12.0",
     "description": "This tool generates a Scoop manifest file for your application using information from GitHub Releases",
     "homepage": "https://github.com/hymkor/make-scoop-manifest",
     "license": "MIT License",
     "architecture": {
         "32bit": {
-            "url": "https://github.com/hymkor/make-scoop-manifest/releases/download/v0.11.1/make-scoop-manifest-v0.11.1-windows-386.zip",
-            "hash": "aa9ab34f23fa93da0ce6af3e878b8b332046db062c6f3089017d3381ca7c63a0"
+            "url": "https://github.com/hymkor/make-scoop-manifest/releases/download/v0.12.0/make-scoop-manifest-v0.12.0-windows-386.zip",
+            "hash": "faa5314daad0412f6dc5056355d5ff78528d638f04b41dab6be158abc8c6d8f8"
         },
         "64bit": {
-            "url": "https://github.com/hymkor/make-scoop-manifest/releases/download/v0.11.1/make-scoop-manifest-v0.11.1-windows-amd64.zip",
-            "hash": "35725e7f3e26248971717763eee938ffa701864aacf56f75f12579d1e86b39bb"
+            "url": "https://github.com/hymkor/make-scoop-manifest/releases/download/v0.12.0/make-scoop-manifest-v0.12.0-windows-amd64.zip",
+            "hash": "9aec34fead2c19833017886710d52af82eac60c6a9c1be86c8021c18f40f5362"
         }
     },
     "bin": "make-scoop-manifest.exe",
